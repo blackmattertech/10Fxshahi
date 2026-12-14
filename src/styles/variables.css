@@ -1,0 +1,60 @@
+:root {
+  /* Brand — from Oldenberg reference */
+  --color-teal: #0a6c7c;
+  --color-teal-deep: #085564;
+  --color-yellow: #fefca8;
+  --color-olive: #d6d567;
+  --color-white: #ffffff;
+
+  /* Mapped roles (keep existing var names working) */
+  --color-charcoal: var(--color-teal);
+  --color-grey-100: #f4f8f8;
+  --color-grey-200: #dce8ea;
+  --color-grey-300: #b7cdd2;
+  --color-grey-500: #6a8a92;
+  --color-grey-700: #3d616a;
+
+  /* Typography — SF Pro on Apple devices (system fonts; no redistributed files) */
+  --font-display:
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  --font-text:
+    "SF Pro Text",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  --font-sans: var(--font-text);
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 510;
+  --font-semibold: 590;
+
+  /* Layout */
+  --nav-height: 64px;
+  --bottom-nav-height: 72px;
+  --slide-pad-x: clamp(1.5rem, 4vw, 4.5rem);
+  --slide-pad-y: clamp(5.5rem, 10vh, 7rem);
+  --content-max: 72rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion */
+  --slide-duration: 0.85s;
+  --reveal-duration: 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slide-duration: 0.01s;
+    --reveal-duration: 0.01s;
+  }
+}
