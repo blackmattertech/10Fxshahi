@@ -492,11 +492,27 @@
     height: auto;
     min-height: 100%;
     align-items: flex-start;
-    padding-top: calc(var(--nav-height) + 1rem);
+    padding-top: calc(var(--nav-height) + 0.75rem);
+  }
+
+  .ps-opportunity,
+  .ps-scope,
+  .ps-forward {
+    padding-right: 2.6rem;
+  }
+
+  .ps-headline {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
   }
 
   .ps-scope__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .ps-tile {
+    min-height: 0;
+    padding: 0.75rem 0.65rem;
   }
 
   .ps-steps {
@@ -518,8 +534,8 @@
   }
 
   .ps-step__icon {
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .ps-step h3,
@@ -529,13 +545,17 @@
   }
 
   .partnership-section__rail {
-    right: 0.4rem;
-    width: 2.4rem;
+    right: 0.25rem;
+    width: 2.2rem;
   }
 
   .partnership-section__dot {
-    min-width: 2.3rem;
-    font-size: 0.6rem;
+    min-width: 2.1rem;
+    font-size: 0.58rem;
+  }
+
+  .ps-closing {
+    padding: 0.85rem 0.95rem;
   }
 }
 

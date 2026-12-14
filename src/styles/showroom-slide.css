@@ -247,31 +247,55 @@
 }
 
 @media (max-width: 720px) {
+  .showroom-slide {
+    gap: 1.15rem;
+  }
+
+  .showroom-slide__headline {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+  }
+
   .showroom-slide__capabilities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 
   .showroom-slide__card {
-    min-height: 6rem;
+    min-height: 5.5rem;
+    padding: 0.7rem 0.45rem;
+  }
+
+  .showroom-slide__card-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .showroom-slide__card-label {
+    font-size: 0.72rem;
   }
 
   .showroom-slide__frame {
-    border-radius: 1.75rem;
-    padding: 0.65rem;
+    border-radius: 1.5rem;
+    padding: 0.55rem;
   }
 
   .showroom-slide__shot {
-    border-radius: 1rem;
+    border-radius: 0.95rem;
   }
 
   .showroom-slide__gallery {
-    min-height: 16rem;
+    min-height: 14rem;
+    gap: 0.55rem;
+  }
+
+  .showroom-slide__gallery-row {
+    gap: 0.55rem;
   }
 
   .showroom-slide__shot-label {
-    font-size: 0.6rem;
-    padding: 0.32rem 0.55rem;
-    left: 0.55rem;
-    bottom: 0.55rem;
+    font-size: 0.58rem;
+    padding: 0.28rem 0.5rem;
+    left: 0.45rem;
+    bottom: 0.45rem;
   }
 }

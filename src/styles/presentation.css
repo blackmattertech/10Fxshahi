@@ -95,7 +95,9 @@
 }
 
 .top-nav__section {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  max-width: min(42vw, 22rem);
   font-family: var(--font-text);
   font-size: 0.8rem;
   font-weight: var(--font-medium);
@@ -105,6 +107,17 @@
   background: var(--color-teal);
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
+}
+
+.top-nav__section-full,
+.top-nav__section-short {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-nav__section-short {
+  display: none;
 }
 
 .top-nav__actions {
@@ -857,15 +870,25 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  :root {
+    --slide-pad-x: clamp(1.1rem, 3.5vw, 2rem);
+    --slide-pad-y: clamp(4.75rem, 9vh, 6.25rem);
+  }
+
   .slide-grid--split {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(220px, 42vh);
+    grid-template-rows: auto minmax(200px, 38vh);
   }
 
   .slide-copy {
     max-width: none;
     justify-content: flex-start;
     padding-top: 0.5rem;
+    gap: 1rem;
+  }
+
+  .slide-visual {
+    min-height: 12rem;
   }
 
   .opportunity-grid {
@@ -888,43 +911,91 @@
   .top-nav__brand-text {
     display: none;
   }
+
+  .top-nav__section-full {
+    display: none;
+  }
+
+  .top-nav__section-short {
+    display: inline;
+  }
 }
 
 @media (max-width: 720px) {
   :root {
-    --nav-height: 56px;
-    --bottom-nav-height: 84px;
+    --nav-height: 52px;
+    --bottom-nav-height: 64px;
+    --slide-pad-x: 1rem;
+    --slide-pad-y: 4.25rem;
+  }
+
+  .presentation,
+  .slide {
+    height: 100dvh;
+  }
+
+  .slide__inner {
+    padding:
+      calc(var(--slide-pad-y) + env(safe-area-inset-top, 0px))
+      calc(var(--slide-pad-x) + env(safe-area-inset-right, 0px))
+      calc(var(--bottom-nav-height) + 0.85rem + env(safe-area-inset-bottom, 0px))
+      calc(var(--slide-pad-x) + env(safe-area-inset-left, 0px));
   }
 
   .top-nav {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    height: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+    padding:
+      env(safe-area-inset-top, 0px)
+      calc(var(--slide-pad-x) + env(safe-area-inset-right, 0px))
+      0
+      calc(var(--slide-pad-x) + env(safe-area-inset-left, 0px));
+  }
+
+  .top-nav__logo {
+    height: 22px;
   }
 
   .top-nav__center {
-    justify-self: start;
-    padding-left: 0.5rem;
+    justify-self: stretch;
+    min-width: 0;
+    text-align: left;
+    padding-left: 0.15rem;
   }
 
   .top-nav__section {
+    max-width: 100%;
     font-size: 0.62rem;
+    padding: 0.32rem 0.65rem;
   }
 
   .bottom-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.55rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    min-height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    padding:
+      0.45rem
+      calc(var(--slide-pad-x) + env(safe-area-inset-right, 0px))
+      calc(0.55rem + env(safe-area-inset-bottom, 0px))
+      calc(var(--slide-pad-x) + env(safe-area-inset-left, 0px));
+  }
+
+  .slide-progress,
+  .slide-count {
+    display: none;
   }
 
   .bottom-nav__meta {
-    justify-content: space-between;
+    justify-content: flex-end;
+    margin-left: auto;
   }
 
-  .slide-progress {
-    justify-content: space-between;
-  }
-
-  .slide-progress__sep {
-    display: none;
+  .slide-grid--split {
+    grid-template-rows: auto minmax(160px, 32vh);
+    gap: 1.1rem;
   }
 
   .two-col,
@@ -947,8 +1018,60 @@
     display: none;
   }
 
+  .nav-btn--icon {
+    width: 40px;
+    min-height: 40px;
+  }
+
   .headline {
-    font-size: clamp(1.65rem, 7vw, 2.35rem);
+    font-size: clamp(1.55rem, 7.2vw, 2.2rem);
+  }
+
+  .lede {
+    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+  }
+
+  .partner-banner {
+    gap: 0.55rem 0.85rem;
+    padding: 0.7rem 0;
+  }
+
+  .partner-banner__pair,
+  .partner-banner__geo {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .gallery-caption {
+    font-size: 0.6rem;
+    left: 0.55rem;
+    bottom: 0.55rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --bottom-nav-height: 60px;
+    --slide-pad-x: 0.85rem;
+  }
+
+  .slide-grid--split {
+    grid-template-rows: auto minmax(140px, 28vh);
+  }
+
+  .top-nav__section {
+    font-size: 0.58rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
   }
 }
 

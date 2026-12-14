@@ -33,7 +33,12 @@ export default function Navigation({
         </div>
 
         <div className="top-nav__center">
-          <p className="top-nav__section">{current?.title}</p>
+          <p className="top-nav__section" title={current?.title}>
+            <span className="top-nav__section-full">{current?.title}</span>
+            <span className="top-nav__section-short" aria-hidden="true">
+              {current?.navTitle || current?.title}
+            </span>
+          </p>
         </div>
 
         <div className="top-nav__actions">

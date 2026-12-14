@@ -92,11 +92,31 @@
 @media (max-width: 520px) {
   .glance-slide {
     justify-content: flex-start;
-    gap: 1.75rem;
+    gap: 1.35rem;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .glance-slide__intro {
+    max-width: none;
+    gap: 0.75rem;
+  }
+
+  .glance-slide__headline {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
   }
 
   .glance-slide__metrics {
     grid-template-columns: 1fr 1fr;
-    gap: 1.35rem 1rem;
+    gap: 1.2rem 0.85rem;
+  }
+
+  .glance-slide__value {
+    font-size: clamp(2rem, 12vw, 2.85rem);
+  }
+
+  .glance-slide__label {
+    font-size: 0.8rem;
+    max-width: none;
   }
 }

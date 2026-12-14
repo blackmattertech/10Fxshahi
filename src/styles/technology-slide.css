@@ -441,8 +441,18 @@
 }
 
 @media (max-width: 720px) {
+  .tech-hybrid,
+  .tech-channel,
+  .tech-routes {
+    padding-right: 2.6rem;
+  }
+
+  .tech-headline {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+  }
+
   .tech-section__rail {
-    right: 0.4rem;
+    right: 0.25rem;
   }
 
   .tech-hybrid__closing {
@@ -451,6 +461,18 @@
 
   .tech-hybrid__closing-rule {
     display: none;
+  }
+
+  .tech-hybrid__media {
+    max-height: 10rem;
+  }
+
+  .tech-channel__visual {
+    max-height: 14rem;
+  }
+
+  .tech-channel__features {
+    gap: 0.45rem;
   }
 }
 

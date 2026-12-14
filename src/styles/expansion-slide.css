@@ -236,6 +236,14 @@
 }
 
 @media (max-width: 720px) {
+  .exp-slide {
+    gap: 1rem;
+  }
+
+  .exp-slide__headline {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+  }
+
   .exp-slide__roadmap {
     grid-template-columns: 1fr;
   }
@@ -243,5 +251,9 @@
   .exp-slide__highlights {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .exp-slide__visual img {
+    min-height: 10rem;
   }
 }
