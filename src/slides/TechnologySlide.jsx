@@ -29,8 +29,8 @@ const HYBRID_IMAGES = [
     alt: "Product presentation and sample discussion",
   },
   {
-    src: images.osB2bTechpack,
-    alt: "Ten Fabrics OS portal",
+    src: images.hybridDigitalVisual,
+    alt: "Ten Fabrics OS across laptop, tablet and phone",
   },
 ];
 
@@ -166,9 +166,10 @@ export default function TechnologySlide({
               headline="Enable Others to Sell Ten Fabrics Products."
               lede="A creator network that multiplies distribution — independent storefronts, customisation and promotion powered by Ten Fabrics OS."
               image={images.osCreators}
-              imageAlt="Ten Fabrics creator portal"
+              imageAlt="10F Creators portal with apparel samples"
               features={CREATOR_FEATURES}
               closing="More sellers. More reach. More recurring digital sales."
+              visualFit="contain"
             />
           </section>
 
@@ -213,7 +214,12 @@ function HybridPage() {
             <div key={pillar.num} className="tech-hybrid__pillar-wrap">
               <article className="tech-hybrid__pillar" data-tech-reveal>
                 <div className="tech-hybrid__media" data-tech-image>
-                  <img src={image.src} alt={image.alt} loading="lazy" />
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading={i === 2 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
                 </div>
                 <div className="tech-hybrid__meta">
                   <span className="tech-hybrid__icon" aria-hidden="true">
@@ -251,9 +257,24 @@ function HybridPage() {
   );
 }
 
-function ChannelPage({ pill, headline, lede, image, imageAlt, features, closing }) {
+function ChannelPage({
+  pill,
+  headline,
+  lede,
+  image,
+  imageAlt,
+  features,
+  closing,
+  visualFit = "cover",
+}) {
+  const isHeroVisual = visualFit === "contain";
+
   return (
-    <div className="tech-channel">
+    <div
+      className={
+        isHeroVisual ? "tech-channel tech-channel--hero-visual" : "tech-channel"
+      }
+    >
       <div className="tech-channel__copy">
         <p className="tech-pill" data-tech-reveal>
           {pill}
@@ -281,8 +302,15 @@ function ChannelPage({ pill, headline, lede, image, imageAlt, features, closing 
         </aside>
       </div>
 
-      <div className="tech-channel__visual" data-tech-image>
-        <img src={image} alt={imageAlt} loading="lazy" />
+      <div
+        className={
+          isHeroVisual
+            ? "tech-channel__visual tech-channel__visual--contain"
+            : "tech-channel__visual"
+        }
+        data-tech-image
+      >
+        <img src={image} alt={imageAlt} loading="eager" decoding="async" />
       </div>
     </div>
   );
